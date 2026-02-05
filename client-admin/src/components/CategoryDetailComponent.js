@@ -72,7 +72,7 @@ class CategoryDetail extends Component {
     const config = { headers: { 'x-access-token': this.context.token } };
     axios.post('/api/admin/categories', cate, config).then((res) => {
       const result = res.data;
-      if (result) { alert('OK BABY!'); this.apiGetCategories(); } else { alert('SORRY BABY!'); }
+      if (result) { alert('OK NHA'); this.apiGetCategories(); } else { alert('SORRY NHA'); }
     });
   }
   apiPutCategory(id, cate) {

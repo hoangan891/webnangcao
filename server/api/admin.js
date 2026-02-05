@@ -4,6 +4,7 @@ const router = express.Router();
 const JwtUtil = require('../utils/JwtUtil');
 // daos
 const AdminDAO = require('../models/AdminDAO');
+const ProductDAO = require('../models/ProductDAO');
 const CategoryDAO = require('../models/CategoryDAO');
 // login
 router.post('/login', async function (req, res) {
@@ -50,6 +51,57 @@ router.put('/categories/:id', JwtUtil.checkToken, async function (req, res) {
 router.delete('/categories/:id', JwtUtil.checkToken, async function (req, res) {
   const _id = req.params.id;
   const result = await CategoryDAO.delete(_id);
+  res.json(result);
+});
+
+// 1. Get List Products (có phân trang)
+router.get('/products', JwtUtil.checkToken, async function (req, res) {
+  const products = await ProductDAO.selectAll();
+  const sizePage = 4;
+  const noPages = Math.ceil(products.length / sizePage);
+  var curPage = 1;
+  if (req.query.page) curPage = parseInt(req.query.page);
+  
+  const offset = (curPage - 1) * sizePage;
+  const resultProducts = products.slice(offset, offset + sizePage);
+  
+  const result = { products: resultProducts, noPages: noPages, curPage: curPage };
+  res.json(result);
+});
+
+// 2. Add New Product
+router.post('/products', JwtUtil.checkToken, async function (req, res) {
+  const name = req.body.name;
+  const price = req.body.price;
+  const cid = req.body.category;
+  const image = req.body.image;
+  const now = new Date().getTime(); 
+  const category = await CategoryDAO.selectByID(cid);
+  
+  const product = { name: name, price: price, image: image, cdate: now, category: category };
+  const result = await ProductDAO.insert(product);
+  res.json(result);
+});
+
+// 3. Update Product
+router.put('/products/:id', JwtUtil.checkToken, async function (req, res) {
+  const _id = req.params.id;
+  const name = req.body.name;
+  const price = req.body.price;
+  const cid = req.body.category;
+  const image = req.body.image;
+  const now = new Date().getTime(); 
+  const category = await CategoryDAO.selectByID(cid);
+  
+  const product = { _id: _id, name: name, price: price, image: image, cdate: now, category: category };
+  const result = await ProductDAO.update(product);
+  res.json(result);
+});
+
+// 4. Delete Product
+router.delete('/products/:id', JwtUtil.checkToken, async function (req, res) {
+  const _id = req.params.id;
+  const result = await ProductDAO.delete(_id);
   res.json(result);
 });
 module.exports = router;
