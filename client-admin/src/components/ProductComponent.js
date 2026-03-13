@@ -4,7 +4,7 @@ import MyContext from '../contexts/MyContext';
 import ProductDetail from './ProductDetailComponent';
 
 class Product extends Component {
-  static contextType = MyContext; // Dùng context để lấy token
+  static contextType = MyContext; 
   constructor(props) {
     super(props);
     this.state = {
