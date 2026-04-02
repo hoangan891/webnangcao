@@ -1,3 +1,5 @@
+import Customer from './CustomerComponent';
+import Order from './OrderComponent';
 import Product from './ProductComponent';
 import React, { Component } from 'react';
 import MyContext from '../contexts/MyContext';
@@ -15,6 +17,8 @@ class Main extends Component {
           <Menu />
           {/* 3. Thay thế thẻ <Home /> cũ bằng bộ <Routes> này */}
           <Routes>
+            <Route path='/admin/customer' element={<Customer />} />
+            <Route path='/admin/order' element={<Order />} />
             <Route path='/admin/product' element={<Product />} />
             <Route path='/admin' element={<Navigate to='/admin/home' />} />
             <Route path='/admin/home' element={<Home />} />

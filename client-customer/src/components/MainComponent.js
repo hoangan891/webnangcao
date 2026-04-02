@@ -1,3 +1,5 @@
+import Myorders from './MyordersComponent';
+import Mycart from './MycartComponent';
 import Myprofile from './MyprofileComponent';
 import Login from './LoginComponent';
 import Active from './ActiveComponent';
@@ -16,6 +18,8 @@ class Main extends Component {
         <Menu />
         <Inform />
         <Routes>
+          <Route path='/myorders' element={<Myorders />} />
+          <Route path='/mycart' element={<Mycart />} />
           <Route path='/myprofile' element={<Myprofile />} />
           <Route path='/login' element={<Login />} />
           <Route path='/active' element={<Active />} />

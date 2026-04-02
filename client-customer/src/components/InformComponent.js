@@ -16,7 +16,7 @@ class Inform extends Component {
           }
         </div>
         <div className="float-right">
-          <Link to='/mycart'>My cart</Link> have <b>0</b> items
+          <Link to='/mycart'>My cart</Link> have <b>{this.context.mycart.length}</b> items
         </div>
         <div className="float-clear" />
       </div>
